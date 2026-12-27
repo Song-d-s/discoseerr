@@ -1,0 +1,12 @@
+{
+  "qualityProfiles": [
+    { "id": 1, "name": "Lossless" },
+    { "id": 2, "name": "Standard" }
+  ],
+  "metadataProfiles": [
+    { "id": 1, "name": "Standard" }
+  ],
+  "rootFolders": [
+    { "id": 1, "path": "/music", "accessible": true, "freeSpace": 2000000000000 }
+  ]
+}

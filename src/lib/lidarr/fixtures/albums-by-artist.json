@@ -1,0 +1,47 @@
+[
+  {
+    "id": 101,
+    "artistId": 42,
+    "title": "Discovery",
+    "foreignAlbumId": "f4c65c5d-7d5c-3f0b-937e-1e3c4c4f7a11",
+    "albumType": "Album",
+    "releaseDate": "2001-03-12T00:00:00Z",
+    "monitored": true,
+    "images": [
+      {
+        "coverType": "cover",
+        "url": "/MediaCover/Albums/101/cover.jpg",
+        "remoteUrl": "https://coverartarchive.org/release-group/f4c65c5d-7d5c-3f0b-937e-1e3c4c4f7a11/front.jpg"
+      }
+    ],
+    "statistics": {
+      "trackFileCount": 14,
+      "trackCount": 14,
+      "totalTrackCount": 14,
+      "sizeOnDisk": 220000000,
+      "percentOfTracks": 100
+    }
+  },
+  {
+    "id": 102,
+    "artistId": 42,
+    "title": "Random Access Memories",
+    "foreignAlbumId": "b8c4e56d-4b2a-4c9a-9f88-9b7a2c11d022",
+    "albumType": "Album",
+    "releaseDate": "2013-05-17T00:00:00Z",
+    "monitored": false,
+    "images": [
+      {
+        "coverType": "cover",
+        "remoteUrl": "https://coverartarchive.org/release-group/b8c4e56d-4b2a-4c9a-9f88-9b7a2c11d022/front.jpg"
+      }
+    ],
+    "statistics": {
+      "trackFileCount": 0,
+      "trackCount": 13,
+      "totalTrackCount": 13,
+      "sizeOnDisk": 0,
+      "percentOfTracks": 0
+    }
+  }
+]

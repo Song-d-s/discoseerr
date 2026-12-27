@@ -1,0 +1,45 @@
+[
+  {
+    "artistName": "Daft Punk",
+    "foreignArtistId": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+    "disambiguation": "French electronic music duo",
+    "overview": "Daft Punk were a French electronic music duo formed in 1993 in Paris by Thomas Bangalter and Guy-Manuel de Homem-Christo.",
+    "artistType": "Group",
+    "genres": ["Electronic", "House", "Synthpop"],
+    "monitored": false,
+    "images": [
+      {
+        "coverType": "poster",
+        "remoteUrl": "https://assets.fanart.tv/fanart/music/056e4f3e-d505-4dad-8ec1-d04f521cbb56/artistthumb/daft-punk.jpg"
+      }
+    ],
+    "albums": [
+      {
+        "title": "Discovery",
+        "foreignAlbumId": "f4c65c5d-7d5c-3f0b-937e-1e3c4c4f7a11",
+        "albumType": "Album",
+        "releaseDate": "2001-03-12T00:00:00Z",
+        "monitored": false,
+        "images": [
+          {
+            "coverType": "cover",
+            "remoteUrl": "https://coverartarchive.org/release-group/f4c65c5d-7d5c-3f0b-937e-1e3c4c4f7a11/front.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Random Access Memories",
+        "foreignAlbumId": "b8c4e56d-4b2a-4c9a-9f88-9b7a2c11d022",
+        "albumType": "Album",
+        "releaseDate": "2013-05-17T00:00:00Z",
+        "monitored": false,
+        "images": [
+          {
+            "coverType": "cover",
+            "remoteUrl": "https://coverartarchive.org/release-group/b8c4e56d-4b2a-4c9a-9f88-9b7a2c11d022/front.jpg"
+          }
+        ]
+      }
+    ]
+  }
+]

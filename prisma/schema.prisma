@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  plexId        Int?           @unique
+  plexUsername  String?
+  email         String?        @unique
+  avatar        String?
+  plexToken     String?
+  role          String         @default("USER") // USER | ADMIN
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  requests           Request[]
+  notifications      Notification[]
+  discoveryFeedbacks DiscoveryFeedback[]
+
+  @@index([email])
+}
+
+model Artist {
+  id              Int       @id @default(autoincrement())
+  foreignArtistId String    @unique // MusicBrainz artist GUID
+  lidarrArtistId  Int?
+  title           String
+  overview        String?
+  disambiguation  String?
+  images          String? // JSON array
+  monitored       Boolean   @default(false)
+  status          String    @default("NONE") // NONE | REQUESTED | IN_LIBRARY
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  albums          Album[]
+  requests        Request[]
+
+  @@index([lidarrArtistId])
+}
+
+model Album {
+  id             Int       @id @default(autoincrement())
+  foreignAlbumId String    @unique // MusicBrainz release-group GUID
+  lidarrAlbumId  Int?
+  title          String
+  releaseDate    DateTime?
+  images         String? // JSON array
+  trackCount     Int?
+  trackFileCount Int?
+  monitored      Boolean   @default(false)
+  artist         Artist    @relation(fields: [artistId], references: [id])
+  artistId       Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  requests       Request[]
+
+  @@index([lidarrAlbumId])
+  @@index([artistId])
+}
+
+model Request {
+  id        Int       @id @default(autoincrement())
+  type      String // ARTIST | ALBUM
+  status    String    @default("PENDING") // PENDING | APPROVED | DECLINED | FAILED | COMPLETED
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  artistId  Int
+  artist    Artist    @relation(fields: [artistId], references: [id])
+  albumId   Int?
+  album     Album?    @relation(fields: [albumId], references: [id])
+  // Requester-chosen Lidarr quality profile; null = app default at push time
+  qualityProfileId Int?
+  error     String?
+  decidedAt DateTime?
+  decidedBy Int?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId, status])
+  @@index([status, updatedAt])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  type      String // REQUEST_APPROVED | COMPLETED | DECLINED | INFO
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+model Setting {
+  key   String @id
+  value String // JSON-encoded
+}
+
+model DiscoveryFeedback {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  foreignArtistId String
+  artistName      String
+  action          String   // TUNE_IN | DISMISS
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([userId, foreignArtistId])
+  @@index([userId, action])
+}
+
+model ArtistSimilarityCache {
+  sourceMbid    String   @id
+  sourceName    String
+  neighborsJson String   // JSON array of { mbid, name, comment, type, score }
+  fetchedAt     DateTime @default(now())
+}
+
+model ArtistMediaCache {
+  foreignArtistId String   @id
+  artistName      String
+  deezerArtistId  Int?
+  coverUrl        String?
+  fetchedAt       DateTime @default(now())
+}

@@ -1,0 +1,19 @@
+{
+  "page": 1,
+  "pageSize": 50,
+  "totalRecords": 1,
+  "records": [
+    {
+      "id": 9001,
+      "artistId": 42,
+      "albumId": 102,
+      "title": "Daft Punk - Random Access Memories [FLAC]",
+      "status": "downloading",
+      "trackedDownloadStatus": "ok",
+      "trackedDownloadState": "downloading",
+      "size": 450000000,
+      "sizeleft": 120000000,
+      "timeleft": "00:02:15"
+    }
+  ]
+}

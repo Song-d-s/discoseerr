@@ -1,0 +1,42 @@
+# secrets
+.env
+.env.*
+
+# node
+node_modules/
+dist/
+.next/
+build/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# runtime state
+*.db
+*.db-*
+*.sqlite
+*.sqlite*
+*.key
+.cache/
+data/
+
+# misc
+*.log
+.DS_Store
+
+# next.js extras (create-next-app set)
+AGENTS.md
+/out/
+/build
+/coverage
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# env — example is committed
+.env*
+!.env.example
